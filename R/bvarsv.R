@@ -417,7 +417,7 @@ bvar.sv.tvp <- cmpfun(function(Y, p = 1, tau = 40, nf = 10, pdrift = TRUE, nrep 
       ind <- ind + ii
     }
     
-    sse_2 <- Atdraw[,2:t] - Atdraw[,1:(t-1)]
+    sse_2 <- Atdraw[,2:t,drop=FALSE] - Atdraw[,1:(t-1),drop=FALSE]
     sse_2 <- sse_2 %*% t(sse_2)
     
     ijc <- 1
