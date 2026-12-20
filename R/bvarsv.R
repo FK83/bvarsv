@@ -357,7 +357,7 @@ bvar.sv.tvp <- cmpfun(function(Y, p = 1, tau = 40, nf = 10, pdrift = TRUE, nrep 
     Ht.alldraws <- At.alldraws <- array(0, c(M,M*t,nrep2))
     Sigt.alldraws <- array(0, c(M, t, nrep2))
   } else {
-    Bt.alldraws <- Ht.alldraws <- NULL
+    Bt.alldraws <- Ht.alldraws <- Sigt.alldraws <- At.alldraws <- NULL
   }
   
   # Storage matrices for (running) posterior means
@@ -706,6 +706,8 @@ IRFmats <- cmpfun(function(A, H.chol = NULL, nhor, orthogonal = TRUE){
 })
 
 impulse.responses <- cmpfun(function(fit, impulse.variable = 1, response.variable = 2, t = NULL, nhor = 20, scenario = 2, draw.plot = TRUE){
+
+  if (is.null(fit$Beta.draws)) stop("Parameter draws in fit have not been saved -- please run again, using the option `save.parameters = TRUE'.")
 
   # Get coefficient draws from fit
   Beta.draws <- fit$Beta.draws
